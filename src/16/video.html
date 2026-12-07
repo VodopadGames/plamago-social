@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="bg"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../tool/base.css">
+<style>
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+.scene { position: absolute; inset: 0; width: 1080px; height: 1920px; padding: 240px 72px 440px; display: flex; flex-direction: column; justify-content: center; gap: 44px; opacity: 0; }
+.slide { display: none; }
+.lab { font-weight: 800; font-size: 46px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); }
+h1 { font-size: 84px; }
+.post { background: #fff; border: 3px solid var(--line); border-radius: 36px; overflow: hidden; }
+.who { display: flex; align-items: center; gap: 22px; padding: 34px 40px 0; }
+.av { width: 84px; height: 84px; border-radius: 999px; background: #D1D5DB; }
+.name { font-weight: 700; font-size: 38px; } .when { font-weight: 500; font-size: 32px; color: var(--muted); }
+.txt { padding: 34px 40px 44px; font-family: "Inter", "Noto Color Emoji", sans-serif; font-weight: 600; font-size: 54px; line-height: 1.25; }
+.sub { font-weight: 600; font-size: 44px; line-height: 1.3; color: var(--muted); }
+.card { background: #fff; border: 3px solid var(--line); border-radius: 36px; padding: 40px; display: flex; flex-direction: column; gap: 26px; }
+.fl { font-weight: 600; font-size: 34px; color: var(--muted); }
+.sel { border: 3px solid var(--line); border-radius: 22px; padding: 22px 28px; font-weight: 600; font-size: 40px; }
+.inp { border: 3px solid var(--orange); border-radius: 22px; padding: 22px 28px; font-family: "Inter", sans-serif; font-weight: 500; font-size: 40px; line-height: 1.3; min-height: 190px; }
+.caret { display: inline-block; width: 4px; height: 44px; background: var(--ink); vertical-align: -6px; margin-left: 2px; }
+.btn { background: var(--orange); color: #fff; border-radius: 22px; padding: 28px; text-align: center; font-weight: 800; font-size: 44px; }
+#s3 { background: var(--orange); color: #fff; justify-content: flex-start; gap: 36px; padding-bottom: 300px; }
+#s3 .lab { color: #fff; }
+.shot { flex: none; border-radius: 40px; overflow: hidden; box-shadow: 0 40px 80px rgba(20,20,19,.3); background: var(--paper); }
+.shot img { display: block; width: 100%; }
+#s3 .sub { color: #fff; }
+#s4 { background: var(--paper); color: var(--ink); align-items: flex-start; }
+#s4 .big { font-weight: 800; font-size: 96px; line-height: 1.08; letter-spacing: -0.02em; }
+#s4 .big em { font-style: normal; color: var(--orange); }
+#s4 .sub { color: var(--muted); }
+.logo { display: flex; align-items: center; gap: 20px; font-weight: 800; font-size: 72px; }
+.logo img { width: 62px; height: 78px; }
+</style></head><body>
+<div class="scene" id="s1">
+  <div class="lab">Преди</div>
+  <h1>Имаш нов колега в салона. И го обявяваш така:</h1>
+  <div class="post" id="p1"><div class="who"><div class="av"></div><div><div class="name">salon_primer_bg</div><div class="when">преди 2 мин</div></div></div>
+  <div class="txt">Имаме нов фризьор! Заповядайте! 💇</div></div>
+  <div class="sub" id="sub1">…и никой не разбира защо да запише час при него.</div>
+</div>
+<div class="scene" id="s2">
+  <div class="lab">С Plamago</div>
+  <h1>Пишеш няколко думи.</h1>
+  <div class="card">
+    <div class="fl">Платформа</div><div class="sel">Instagram</div>
+    <div class="fl">Ниша</div><div class="sel">Красота</div>
+    <div class="fl">Ключови думи / тема</div><div class="inp"><span id="typed"></span><span class="caret" id="caret"></span></div>
+    <div class="btn" id="btn">Генерирай текст</div>
+  </div>
+</div>
+<div class="scene" id="s3">
+  <div class="lab">След</div>
+  <h1>Готово за секунди.</h1>
+  <div class="shot" id="shot"><img src="../r1/result.png" alt=""></div>
+  <div class="sub" id="sub3">Написано от Plamago. Без редакция.</div>
+</div>
+<div class="scene" id="s4">
+  <div class="logo"><img src="../../tool/icon.png" alt="">Plamago</div>
+  <div class="big">Ранна цена за <em>първите клиенти.</em></div>
+  <div class="sub">Връзката е в био.</div>
+</div>
+<script>
+const KW = "нов колега в екипа, фризьор с 10 години опит, записване при него от понеделник";
+const cl = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease = x=>1-Math.pow(1-cl(x),3);
+const $ = id=>document.getElementById(id);
+// scene windows (seconds)
+const S = [[0,3.6],[3.6,8.4],[8.4,13.4],[13.4,16]];
+const F = 0.3;
+window.setT = function(t){
+  S.forEach(([a,b],i)=>{
+    const el=$("s"+(i+1));
+    let o = cl((t-a)/F) * (i<3 ? cl((b-t)/F) : 1);
+    if (i===0) o = cl((b-t)/F);
+    el.style.opacity = (t>=a-0.001 && t<b+0.001) ? o : 0;
+  });
+  // s1
+  const e1=ease((t-0.2)/0.6); $("p1").style.opacity=e1; $("p1").style.transform=`translateY(${(1-e1)*60}px)`;
+  $("sub1").style.opacity=ease((t-1.6)/0.5);
+  // s2
+  const u=t-S[1][0];
+  const n=Math.floor(cl((u-0.6)/2.9)*KW.length);
+  $("typed").textContent=KW.slice(0,n);
+  $("caret").style.opacity=(n<KW.length || Math.floor(u*2)%2===0)?1:0;
+  const press=cl((u-3.9)/0.15)*cl((4.35-u)/0.15);
+  $("btn").style.transform=`scale(${1-0.05*press})`; $("btn").style.filter=`brightness(${1-0.12*press})`;
+  // s3
+  const v=t-S[2][0]; const e3=ease((v-0.3)/0.8);
+  $("shot").style.opacity=e3; $("shot").style.transform=`translateY(${(1-e3)*120}px)`;
+  $("sub3").style.opacity=ease((v-1.4)/0.5);
+};
+setT(0);
+</script>
+</body></html>
