@@ -1,7 +1,7 @@
 """Film a time-driven HTML page (window.setT(seconds)) into a vertical MP4.
 
 Usage: python3 tool/film.py <page.html> <out.mp4> <duration_s> [--stills t1,t2,...]
-The page is 1080x1920; frames are JPEG q92 at 30 fps, encoded with libx264.
+The page is FILM_W x FILM_H (default 1080x1920); frames are JPEG q92 at 30 fps, encoded with libx264.
 With --stills only the listed moments are written as PNG next to the output.
 """
 import subprocess, sys, tempfile
@@ -11,10 +11,12 @@ from playwright.sync_api import sync_playwright
 page_path, out, dur = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), float(sys.argv[3])
 stills = [float(x) for x in sys.argv[5].split(",")] if len(sys.argv) > 5 and sys.argv[4] == "--stills" else None
 FPS = 30
+import os
+W=int(os.environ.get("FILM_W","1080")); H=int(os.environ.get("FILM_H","1920"))
 out.parent.mkdir(parents=True, exist_ok=True)
 with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     b = p.chromium.launch()
-    pg = b.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
+    pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
     pg.goto(page_path.as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
     if stills:
         for t in stills:

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-140 -225 280 385">
+<g class="char mimi">
+  <ellipse class="shadow" cx="0" cy="146" rx="80" ry="12" fill="#141413" opacity=".08"/>
+  <g class="feet" fill="#2B2B2A"><ellipse class="footL" cx="-24" cy="134" rx="20" ry="10"/><ellipse class="footR" cx="24" cy="134" rx="20" ry="10"/></g>
+  <g class="armL"><path d="M-62 -2 Q-92 30 -86 70" stroke="#C8608A" stroke-width="20" fill="none" stroke-linecap="round"/><circle cx="-86" cy="74" r="12" fill="#F2C9A5"/></g>
+  <g class="body"><path d="M-66 -10 C-66 -40 -40 -52 0 -52 C40 -52 66 -40 66 -10 L66 100 C66 125 45 136 0 136 C-45 136 -66 125 -66 100 Z" fill="#C8608A"/><path d="M-40 10 L40 10 L46 110 L-46 110 Z" fill="#FAFAFA" opacity=".95"/><path d="M-40 10 L40 10" stroke="#FF6B2C" stroke-width="6"/></g>
+  <g class="armR"><path d="M62 -2 Q96 20 104 -10" stroke="#C8608A" stroke-width="20" fill="none" stroke-linecap="round"/><circle cx="106" cy="-14" r="12" fill="#F2C9A5"/><g class="prop"><rect x="98" y="-62" width="14" height="42" rx="3" fill="#141413"/><path d="M112 -60 L128 -60 M112 -52 L128 -52 M112 -44 L128 -44 M112 -36 L128 -36 M112 -28 L128 -28" stroke="#141413" stroke-width="4"/></g></g>
+  <g class="head"><path d="M-70 -110 C-74 -60 -70 -40 -58 -30 L58 -30 C70 -40 74 -60 70 -110 Z" fill="#3B2A25"/><circle cx="0" cy="-110" r="62" fill="#F2C9A5"/><path d="M-66 -104 C-72 -160 -34 -182 2 -180 C40 -180 72 -156 66 -104 C60 -128 40 -146 14 -150 C0 -134 -30 -122 -66 -104 Z" fill="#3B2A25"/>
+    <g class="face" transform="translate(0 -104)">
+      <g class="brows"><path d="M-36 -22 Q-24 -30 -12 -24" stroke="#141413" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M12 -26 Q24 -32 36 -24" stroke="#141413" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+      <g class="eyes"><ellipse cx="-24" cy="0" rx="7.5" ry="9.5" fill="#141413"/><circle cx="-21" cy="-4" r="2.8" fill="#fff"/><ellipse cx="24" cy="0" rx="7.5" ry="9.5" fill="#141413"/><circle cx="27" cy="-4" r="2.8" fill="#fff"/></g>
+      <ellipse class="nose" cx="2" cy="14" rx="6" ry="5" fill="#E3A27C"/>
+      <path class="mouth" d="M-14 30 Q2 40 18 28" stroke="#141413" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+</g>
+</svg>

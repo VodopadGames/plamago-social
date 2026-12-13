@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-140 -275 280 425">
+<g class="char plam">
+  <defs>
+    <linearGradient id="plamG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB347"/><stop offset=".55" stop-color="#FF7A35"/><stop offset="1" stop-color="#FF5A1F"/></linearGradient>
+    <radialGradient id="plamH" cx=".35" cy=".4" r=".45"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse class="shadow" cx="0" cy="146" rx="90" ry="12" fill="#141413" opacity=".08"/>
+  <g class="feet" fill="#D9481A"><ellipse class="footL" cx="-26" cy="130" rx="19" ry="10"/><ellipse class="footR" cx="26" cy="130" rx="19" ry="10"/></g>
+  <g class="armL"><path d="M-88 30 Q-122 46 -120 80" stroke="#FF6B2C" stroke-width="16" fill="none" stroke-linecap="round"/><circle cx="-120" cy="82" r="11" fill="#D9481A"/></g>
+  <g class="armR"><path d="M88 30 Q124 16 126 -16" stroke="#FF6B2C" stroke-width="16" fill="none" stroke-linecap="round"/><circle cx="126" cy="-18" r="11" fill="#D9481A"/></g>
+  <g class="body"><path d="M-8.1 -150 C-40.5 -179.7 -40.5 -233.7 5.4 -244.5 C40.5 -252.6 62.1 -222.9 43.2 -201.3 C29.7 -217.5 5.4 -212.1 10.8 -187.8 C16.2 -168.9 30 -140 45 -110 C70 -60 95 -20 95 25 C95 92 55 122 0 122 C-55 122 -95 92 -95 25 C-95 -30 -70 -70 -8.1 -150 Z" fill="url(#plamG)"/><path d="M-8.1 -150 C-40.5 -179.7 -40.5 -233.7 5.4 -244.5 C40.5 -252.6 62.1 -222.9 43.2 -201.3 C29.7 -217.5 5.4 -212.1 10.8 -187.8 C16.2 -168.9 30 -140 45 -110 C70 -60 95 -20 95 25 C95 92 55 122 0 122 C-55 122 -95 92 -95 25 C-95 -30 -70 -70 -8.1 -150 Z" fill="url(#plamH)"/></g>
+  <g class="face" transform="translate(0 -14)">
+    <g class="brows"><path d="M-44 -24 Q-30 -32 -16 -26" stroke="#141413" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M16 -28 Q30 -34 44 -26" stroke="#141413" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+    <g class="eyes"><ellipse cx="-29" cy="0" rx="8.5" ry="10.5" fill="#141413"/><circle cx="-26" cy="-4" r="3.2" fill="#fff"/><ellipse cx="29" cy="0" rx="8.5" ry="10.5" fill="#141413"/><circle cx="32" cy="-4" r="3.2" fill="#fff"/></g>
+    <path class="nose" d="M-8 9 L14 22 L-8 35 Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+    <path class="mouth" d="M-14 54 Q2 64 18 50" stroke="#141413" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+</g>
+</svg>

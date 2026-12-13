@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="bg"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../tool/base.css">
+<style>
+.slide { background: #FFF6EF; justify-content: flex-start; gap: 14px; }
+h1 { font-size: 50px; }
+.sub { font-weight: 600; font-size: 28px; color: var(--muted); }
+.row { display: flex; justify-content: space-between; margin-top: 18px; }
+.c { width: 320px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.k { font-weight: 800; font-size: 42px; color: var(--orange); }
+.d { font-weight: 600; font-size: 26px; color: var(--muted); text-align: center; line-height: 1.3; }
+.sil { display:flex; gap: 28px; align-items:flex-end; }
+</style></head><body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB347"/><stop offset=".55" stop-color="#FF7A35"/><stop offset="1" stop-color="#FF5A1F"/></linearGradient>
+    <radialGradient id="hl" cx=".35" cy=".4" r=".45"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <g id="face">
+      <ellipse cx="-20" cy="0" rx="11" ry="14" fill="#141413"/><circle cx="-16" cy="-5" r="4.5" fill="#fff"/>
+      <ellipse cx="20" cy="0" rx="11" ry="14" fill="#141413"/><circle cx="24" cy="-5" r="4.5" fill="#fff"/>
+      <path d="M-12 24 Q0 36 12 24" stroke="#141413" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-40" cy="20" rx="9" ry="6" fill="#FF3D2E" opacity=".35"/><ellipse cx="40" cy="20" rx="9" ry="6" fill="#FF3D2E" opacity=".35"/>
+    </g>
+    <g id="limbs">
+      <ellipse cx="-24" cy="128" rx="15" ry="8" fill="#D9481A"/><ellipse cx="24" cy="128" rx="15" ry="8" fill="#D9481A"/>
+      <path d="M-86 40 Q-104 52 -102 70" stroke="#FF6B2C" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M86 40 Q104 30 106 12" stroke="#FF6B2C" stroke-width="10" fill="none" stroke-linecap="round"/>
+    </g>
+    <path id="b1" d="M8 -150 C-28 -178 -18 -225 24 -228 C6 -208 12 -185 34 -160 C70 -118 95 -70 95 10 C95 85 55 122 0 122 C-55 122 -95 85 -95 10 C-95 -70 -50 -118 8 -150 Z"/>
+    <path id="b2" d="M-8 -150 C28 -178 18 -225 -24 -228 C-6 -208 -12 -185 -34 -160 C-70 -118 -95 -70 -95 10 C-95 85 -55 122 0 122 C55 122 95 85 95 10 C95 -70 50 -118 -8 -150 Z"/>
+    <path id="b3" d="M10 -140 C-30 -160 -40 -205 -5 -222 C20 -232 40 -215 30 -198 C20 -208 2 -205 6 -188 C10 -172 30 -160 40 -150 C75 -112 95 -65 95 10 C95 85 55 122 0 122 C-55 122 -95 85 -95 10 C-95 -70 -50 -112 10 -140 Z"/>
+  </defs>
+</svg>
+<div class="slide">
+  <div class="top"><div class="label">Плам · издължен с къдрица</div><div class="brand"><img src="../../tool/icon.png" alt="">Plamago</div></div>
+  <h1>Тялото на А1, къдрицата на А3</h1>
+  <div class="sub">Малки ръчички и крачета. Долу — само силуетите, за разпознаваемост.</div>
+  <div class="row">
+    <div class="c">
+      <svg width="300" height="380" viewBox="-150 -240 300 390">
+        <ellipse cx="0" cy="138" rx="80" ry="11" fill="#141413" opacity=".08"/>
+        <use href="#limbs"/><use href="#b1" fill="url(#g)"/><use href="#b1" fill="url(#hl)"/><use href="#face" transform="translate(0 20)"/>
+      </svg>
+      <div class="k">В1</div><div class="d">къдрица наляво, мека</div>
+    </div>
+    <div class="c">
+      <svg width="300" height="380" viewBox="-150 -240 300 390">
+        <ellipse cx="0" cy="138" rx="80" ry="11" fill="#141413" opacity=".08"/>
+        <use href="#limbs"/><use href="#b2" fill="url(#g)"/><use href="#b2" fill="url(#hl)"/><use href="#face" transform="translate(0 20)"/>
+      </svg>
+      <div class="k">В2</div><div class="d">къдрица надясно, мека</div>
+    </div>
+    <div class="c">
+      <svg width="300" height="380" viewBox="-150 -240 300 390">
+        <ellipse cx="0" cy="138" rx="80" ry="11" fill="#141413" opacity=".08"/>
+        <use href="#limbs"/><use href="#b3" fill="url(#g)"/><use href="#b3" fill="url(#hl)"/><use href="#face" transform="translate(0 20)"/>
+      </svg>
+      <div class="k">В3</div><div class="d">навита къдрица, като кичур</div>
+    </div>
+  </div>
+  <div class="row" style="justify-content:space-around; margin-top: 4px">
+    <svg width="110" height="140" viewBox="-150 -240 300 390"><use href="#b1" fill="#141413"/></svg>
+    <svg width="110" height="140" viewBox="-150 -240 300 390"><use href="#b2" fill="#141413"/></svg>
+    <svg width="110" height="140" viewBox="-150 -240 300 390"><use href="#b3" fill="#141413"/></svg>
+  </div>
+  <div class="bottom" style="margin-top:auto"><div class="note">Скица за избор — не е за публикуване.</div></div>
+</div>
+</body></html>
