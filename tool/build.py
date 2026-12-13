@@ -6,7 +6,7 @@ Reads src/NN/spec.json, writes src/NN/slide*.html and renders posts/NN/*.png.
 Templates (spec["template"]):
   "single"        one slide: headline, keyword chips, phone screenshot
   "before_after"  three slides: before mock post, after screenshot, how it works
-                  (optional how.cta replaces the default "Линкът е в био." line)
+                  (optional how.cta_q / how.cta replace the default call-to-action lines)
 
 Every text in the spec is used verbatim. Screenshots are files next to the spec.
 """
@@ -76,7 +76,7 @@ h1 { font-size: 50px; }
     </div>
   </div>
   <div class="cta">
-    <div><div class="q">Искаш ранен достъп?</div><div class="a">{e(spec.get("cta", "Линкът е в био."))}</div></div>
+    <div><div class="q">{e(spec.get("cta_q", "Ранна цена за първите клиенти."))}</div><div class="a">{e(spec.get("cta", "Връзката е в био."))}</div></div>
     {brand(icon=False)}
   </div>
 </div>"""
