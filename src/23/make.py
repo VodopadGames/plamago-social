@@ -52,13 +52,31 @@ near=cv2.GaussianBlur(near.astype(np.float32),(0,0),1.5)
 l1=lines*near; l2=lines*(1-near)
 div=rect(165,893,780,972,8); wish=rect(200,962,748,1075,10)
 Mt=np.maximum.reduce([logo,lines,div,wish])
+def solid(m,n=400):
+    _,l_,s_,_=cv2.connectedComponentsWithStats((m&(Mt>.3)).astype(np.uint8)); return np.isin(l_,[a for a in range(1,len(s_)) if s_[a,4]>n])
 def grow(m,px):
     return cv2.dilate((m&(Mt>.3)).astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*int(px*S)+1,)*2)).astype(np.float32)
 Oi=O.astype(int); orange=(Oi[...,0]-Oi[...,2]>90)&(yy<680*S)&(xx<300*S)
-Mt=np.maximum.reduce([grow(orange,40),grow((Oi.max(2)>140)&(yy<685*S),15),grow((Oi[...,0]>105)&(yy>=685*S)&(yy<965*S),24),grow((Oi[...,0]>120)&(yy>=965*S),12)])
+Mt=np.maximum.reduce([grow(orange,40),grow(solid((Oi.max(2)>140)&(yy<685*S)),15),grow((Oi[...,0]>105)&(Oi[...,0]>Oi[...,2]+8)&(yy>=685*S)&(yy<965*S),24),grow((Oi[...,0]>120)&(yy>=965*S),12)])
 
 # --- clean plate: smooth sky across everything removed
 M=np.maximum.reduce([Mz,Ms,Mt]); k=6
+# painted snowflakes: small spots brighter than the sky around them -> removed, so that all snow falls
+half=cv2.resize(O,(W//2,H//2),interpolation=cv2.INTER_AREA)
+med=cv2.resize(cv2.medianBlur(half,75),(W,H)).astype(np.float32)
+dev=cv2.GaussianBlur(O.astype(np.float32),(0,0),1)-med
+free=M<.6
+big=((np.abs(dev).max(2)>26)&free).astype(np.uint8)
+_,lb2,st2,_=cv2.connectedComponentsWithStats(cv2.morphologyEx(big,cv2.MORPH_CLOSE,np.ones((5,5))))
+struct=np.isin(lb2,[a for a in range(1,len(st2)) if st2[a,4]>5200])
+struct|=(med[...,0]>med[...,2]*.8)
+struct=cv2.dilate(struct.astype(np.uint8),np.ones((7,7)))>0
+cand=((dev.mean(2)>5)&free&~struct&(yy<1130*S)).astype(np.uint8)
+_,lb3,st3,_=cv2.connectedComponentsWithStats(cand)
+ok=np.isin(lb3,[a for a in range(1,len(st3)) if 3<st3[a,4]<5200])
+Mf=cv2.dilate(ok.astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(11,11))).astype(np.float32)
+Mf[struct]=0
+M=np.maximum(M,Mf)
 sm=cv2.medianBlur(O,31); sm=cv2.medianBlur(sm,31)
 sw,sh=W//k,H//k
 hole=cv2.resize((M>.01).astype(np.uint8)*255,(sw,sh),interpolation=cv2.INTER_AREA)>0
@@ -78,6 +96,10 @@ Of=O.astype(np.float32); clean=Of*(1-Mc)+fill*Mc
 q4=cv2.GaussianBlur(cv2.resize(clean,(W//4,H//4),interpolation=cv2.INTER_AREA),(0,0),9)
 soft=cv2.GaussianBlur(cv2.dilate((Mt>0).astype(np.uint8),np.ones((25,25))).astype(np.float32)*(yy>690*S),(0,0),9)[...,None]
 clean=clean*(1-soft)+(cv2.resize(q4,(W,H),interpolation=cv2.INTER_CUBIC)+cv2.GaussianBlur(rng.normal(0,3,(H,W)).astype(np.float32),(0,0),.8)[...,None])*soft
+
+# original card without the painted flakes: keep only letters, trail and star
+keep=np.clip(cv2.GaussianBlur(np.maximum.reduce([Mt,Mz,Ms]),(0,0),3),0,1)[...,None]
+Of=Of*keep+clean*(1-keep)
 
 # --- moving star sprite = what the star adds to the sky
 r=int(205*S); sx,sy=np.round(STAR).astype(int)
@@ -113,7 +135,7 @@ def add(fr,sp,x,y,sc,al):
 g=np.hypot(*(np.mgrid[0:64,0:64]-31.5))/32
 flake=(np.clip(1-g,0,1)**1.3)[...,None].astype(np.float32)*np.float32([235,240,255])
 gold=(np.clip(1-g,0,1)**2.2)[...,None].astype(np.float32)*np.float32([255,205,120])*1.5
-fl=[dict(x=rng.uniform(0,W),y=rng.uniform(0,H),z=z,a=rng.uniform(8,34),p=rng.uniform(0,6.28),w=rng.uniform(.5,1.1)) for z in rng.random(150)**2]
+fl=[dict(x=rng.uniform(0,W),y=rng.uniform(0,H),z=z,a=rng.uniform(8,34),p=rng.uniform(0,6.28),w=rng.uniform(.5,1.1)) for z in rng.random(240)**1.7]
 T0,T1=.15,4.0
 prog=lambda t:.35*np.clip((t-T0)/(T1-T0),0,1)+.65*ss((t-T0)/(T1-T0))
 parts=[]
@@ -137,7 +159,7 @@ def frame(t):
     if t>T0:
         a,b=int(140*S),int(1080*S); m=A[a:b,:,None]; v=fr[a:b].astype(np.float32)
         fr[a:b]=np.clip(v+(Of[a:b]-v)*m,0,255).astype(np.uint8)
-    for f in fl:
+    for f in ([] if os.environ.get("NOSNOW") else fl):
         z=f['z']; sp=45+150*z; y=(f['y']+sp*t)%(H+60)-30; x=f['x']+f['a']*np.sin(f['w']*t+f['p'])
         cover=.25 if 670*S<y<1070*S and 80*S<x<905*S and t>5 else 1
         add(fr,flake,x,y,(5+26*z)/64,(.75-.35*z)*cover)
