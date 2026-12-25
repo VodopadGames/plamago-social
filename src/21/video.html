@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="bg"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../tool/base.css">
+<style>
+html, body { width: 1080px; height: 1920px; overflow: hidden; margin: 0; }
+body { background: radial-gradient(ellipse at 50% 30%, #D3203A 0%, #B3122E 45%, #7E0A20 100%); }
+svg#scene { position: absolute; inset: 0; }
+.txt { position: absolute; left: 72px; right: 72px; top: 1060px; text-align: center; color: #fff; }
+.t1 { font-weight: 800; font-size: 104px; line-height: 1.05; letter-spacing: -0.02em; }
+.t2 { margin-top: 34px; font-weight: 600; font-size: 46px; line-height: 1.3; color: #FFE3E6; }
+.logo { position: absolute; left: 50%; bottom: 250px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px;
+  background: #fff; border-radius: 999px; padding: 18px 40px 18px 30px; box-shadow: 0 16px 40px rgba(60,0,10,.35); }
+.logo img { width: 44px; height: 56px; }
+.logo span { font-weight: 800; font-size: 52px; color: #141413; }
+</style></head><body>
+<svg id="scene" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="bell" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E9E2DA"/><stop offset=".35" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9CFC6"/>
+    </linearGradient>
+    <linearGradient id="rib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF3B4E"/><stop offset="1" stop-color="#C8102E"/></linearGradient>
+    <g id="bellShape">
+      <path d="M0 -150 C-70 -150 -95 -90 -100 -10 C-104 50 -120 75 -150 95 L150 95 C120 75 104 50 100 -10 C95 -90 70 -150 0 -150 Z" fill="url(#bell)"/>
+      <path d="M-150 95 L150 95 C150 112 120 120 0 120 C-120 120 -150 112 -150 95 Z" fill="#CFC4BA"/>
+      <path d="M-55 -120 C-75 -80 -78 -20 -82 40" stroke="#fff" stroke-width="16" stroke-linecap="round" fill="none" opacity=".9"/>
+      <circle cx="0" cy="-158" r="16" fill="none" stroke="#D9CFC6" stroke-width="10"/>
+    </g>
+  </defs>
+  <g id="flakes"></g>
+  <!-- ribbon hanging from top to bow -->
+  <path d="M540 0 L540 300" stroke="url(#rib)" stroke-width="26"/>
+  <g id="bells" transform="translate(540 330)">
+    <g id="bL"><path d="M0 0 L-150 210" stroke="url(#rib)" stroke-width="20" stroke-linecap="round"/>
+      <g transform="translate(-175 380)"><g id="clL"><path d="M0 0 L0 150" stroke="#9A8F86" stroke-width="10"/><circle cx="0" cy="150" r="22" fill="#B9AEA5"/></g><use href="#bellShape" transform="translate(0 0) scale(.95)"/></g></g>
+    <g id="bR"><path d="M0 0 L150 210" stroke="url(#rib)" stroke-width="20" stroke-linecap="round"/>
+      <g transform="translate(175 380)"><g id="clR"><path d="M0 0 L0 150" stroke="#9A8F86" stroke-width="10"/><circle cx="0" cy="150" r="22" fill="#B9AEA5"/></g><use href="#bellShape" transform="scale(.95)"/></g></g>
+    <!-- bow -->
+    <g id="bow">
+      <path d="M-20 -6 C-120 -90 -200 -40 -170 30 C-150 80 -70 50 -20 10 Z" fill="url(#rib)"/>
+      <path d="M20 -6 C120 -90 200 -40 170 30 C150 80 70 50 20 10 Z" fill="url(#rib)"/>
+      <path d="M-14 14 L-70 150 L-38 136 L-24 170 L6 18 Z" fill="#C8102E"/>
+      <path d="M14 14 L70 150 L38 136 L24 170 L-6 18 Z" fill="#B00D27"/>
+      <path d="M-120 -40 C-90 -50 -60 -30 -40 -10" stroke="#FF8A95" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
+      <rect x="-30" y="-26" width="60" height="50" rx="18" fill="#E0172F"/>
+    </g>
+  </g>
+</svg>
+<div class="txt"><div class="t1" id="t1">Честито Рождество Христово!</div><div class="t2" id="t2">Светли празници и топъл дом<br>от екипа на Plamago</div></div>
+<div class="logo" id="logo"><img src="../../tool/icon.png" alt=""><span>Plamago</span></div>
+<script>
+const D=8, NS="http://www.w3.org/2000/svg";
+let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+const flakes=[]; const g=document.getElementById('flakes');
+for(let i=0;i<80;i++){ const c=document.createElementNS(NS,'circle'); const f={x:rnd()*1080,y0:rnd()*1920,r:3+rnd()*8,sp:1+Math.floor(rnd()*2),dr:20+rnd()*40,ph:rnd()*6.28,o:.35+rnd()*.55,el:c};
+  c.setAttribute('r',f.r); c.setAttribute('fill','#fff'); c.setAttribute('opacity',f.o); g.appendChild(c); flakes.push(f); }
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=x=>1-Math.pow(1-cl(x),3);
+window.setT=function(t){
+  const w=2*Math.PI*t/1.6;
+  const aL=7*Math.sin(w), aR=-7*Math.sin(w);
+  document.getElementById('bL').setAttribute('transform',`rotate(${aL})`);
+  document.getElementById('bR').setAttribute('transform',`rotate(${aR})`);
+  document.getElementById('clL').setAttribute('transform',`rotate(${-14*Math.sin(w-0.9)})`);
+  document.getElementById('clR').setAttribute('transform',`rotate(${14*Math.sin(w-0.9)})`);
+  document.getElementById('bow').setAttribute('transform',`rotate(${1.5*Math.sin(w*2)})`);
+  for(const f of flakes){ const y=(f.y0 + f.sp*1920*t/D)%1960 - 20; const x=f.x + f.dr*Math.sin(2*Math.PI*t/D*f.sp*2 + f.ph);
+    f.el.setAttribute('cx',x); f.el.setAttribute('cy',y); }
+  const e1=ease((t-0.3)/0.8), e2=ease((t-1.1)/0.8), e3=ease((t-1.8)/0.7);
+  const t1=document.getElementById('t1'), t2=document.getElementById('t2'), lg=document.getElementById('logo');
+  t1.style.opacity=e1; t1.style.transform=`translateY(${(1-e1)*40}px)`;
+  t2.style.opacity=e2; t2.style.transform=`translateY(${(1-e2)*30}px)`;
+  lg.style.opacity=e3; lg.style.transform=`translateX(-50%) translateY(${(1-e3)*30}px)`;
+};
+setT(0);
+</script></body></html>
